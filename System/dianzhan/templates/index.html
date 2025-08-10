@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+<table border="1">
+    <tr>
+        <td>id</td>
+        <td>name</td>
+        <td>点赞数</td>
+        <td>操作</td>
+    </tr>
+    {% for i in data %}
+    <tr>  <!-- 循环内的单元格需要用<tr>包裹 -->
+        <td>{{ i.id }}</td>
+        <td>{{ i.name }}</td>
+        <td>{{ i.num }}</td>  <!-- 修正变量名的空格 -->
+        <td><a href="/dianzan?id={{i.id}}">点赞</a></td>  <!-- 链接文本放在<a>标签内 -->
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
